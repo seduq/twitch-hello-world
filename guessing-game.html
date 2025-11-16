@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Adivinhação - AI Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="menu.html" class="back-btn">← Voltar ao Menu</a>
+        
+        <h1>🤖 AI Number Challenge</h1>
+        <p class="description">A inteligência artificial escolheu um número entre 1 e 100. Você consegue adivinhar?</p>
+        
+        <div class="lives-section">
+            <p class="lives-label">Vidas:</p>
+            <div class="hearts" id="hearts"></div>
+        </div>
+        
+        <div class="game-section" id="gameSection">
+            <input type="number" id="guessInput" class="guess-input" placeholder="Digite seu palpite" min="1" max="100">
+            <button class="submit-btn" id="submitBtn">Enviar Palpite</button>
+            <p class="feedback" id="feedback"></p>
+            <p class="hint" id="hint"></p>
+        </div>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2 id="gameOverMessage"></h2>
+            <p id="gameOverText"></p>
+        </div>
+        
+        <button class="restart-btn" id="restartBtn">🔄 Reiniciar Jogo</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

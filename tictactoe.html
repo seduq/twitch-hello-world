@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha - AI Edition</title>
+    <link rel="stylesheet" href="tictactoe.css">
+</head>
+<body>
+    <div class="container">
+        <a href="menu.html" class="back-btn">← Voltar ao Menu</a>
+        
+        <h1>⚔️ Jogo da Velha vs IA</h1>
+        <p class="description">Desafie a inteligência artificial! Você é o X.</p>
+        
+        <div class="status" id="status">Sua vez! Escolha uma posição.</div>
+        
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+        
+        <div class="score-section">
+            <div class="score-item">
+                <span class="score-label">Você (X)</span>
+                <span class="score-value" id="playerScore">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Empates</span>
+                <span class="score-value" id="drawScore">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">IA (O)</span>
+                <span class="score-value" id="aiScore">0</span>
+            </div>
+        </div>
+        
+        <button class="restart-btn" id="restartBtn">🔄 Nova Partida</button>
+    </div>
+    <script src="tictactoe.js"></script>
+</body>
+</html>

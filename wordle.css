@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    border: 2px solid rgba(126, 34, 206, 0.3);
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: rgba(126, 34, 206, 0.1);
+    color: #7e22ce;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid #7e22ce;
+}
+
+.back-btn:hover {
+    background: #7e22ce;
+    color: white;
+    transform: translateX(-3px);
+}
+
+h1 {
+    color: #1a1a2e;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+}
+
+.description {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.info-section {
+    display: flex;
+    justify-content: space-around;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: linear-gradient(135deg, #7e22ce 0%, #6b1bb0 100%);
+    border-radius: 15px;
+    color: white;
+}
+
+.word-length, .attempts {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.word-length span, .attempts span {
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.board {
+    margin: 1.5rem auto;
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+    max-width: 350px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.tile {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid #d3d6da;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.tile.filled {
+    border-color: #878a8c;
+    animation: pop 0.1s ease;
+}
+
+.tile.correct {
+    background: #6aaa64;
+    border-color: #6aaa64;
+    color: white;
+    animation: flip 0.5s ease;
+}
+
+.tile.present {
+    background: #c9b458;
+    border-color: #c9b458;
+    color: white;
+    animation: flip 0.5s ease;
+}
+
+.tile.absent {
+    background: #787c7e;
+    border-color: #787c7e;
+    color: white;
+    animation: flip 0.5s ease;
+}
+
+.message {
+    min-height: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    color: #7e22ce;
+}
+
+.message.error {
+    color: #f44336;
+    animation: shake 0.4s ease;
+}
+
+.message.success {
+    color: #6aaa64;
+    animation: bounce 0.5s ease;
+}
+
+.keyboard {
+    margin: 1.5rem 0;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.key {
+    background: #d3d6da;
+    border: none;
+    border-radius: 4px;
+    padding: 1rem 0.6rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 40px;
+    color: #000;
+}
+
+.key:hover {
+    background: #bbbfc2;
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key.key-large {
+    min-width: 65px;
+    font-size: 0.8rem;
+}
+
+.key.correct {
+    background: #6aaa64;
+    color: white;
+}
+
+.key.present {
+    background: #c9b458;
+    color: white;
+}
+
+.key.absent {
+    background: #787c7e;
+    color: white;
+}
+
+.game-over {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, #7e22ce 0%, #6b1bb0 100%);
+    border-radius: 15px;
+    color: white;
+}
+
+.game-over.victory {
+    background: linear-gradient(135deg, #6aaa64 0%, #5a9954 100%);
+}
+
+.game-over h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.game-over p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.definition {
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #7e22ce 0%, #6b1bb0 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(126, 34, 206, 0.4);
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(126, 34, 206, 0.6);
+}
+
+.restart-btn:active {
+    transform: translateY(0);
+}
+
+.rules {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #e0e0e0;
+    text-align: left;
+}
+
+.rules h3 {
+    color: #1a1a2e;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.rules ul {
+    list-style: none;
+    padding: 0;
+}
+
+.rules li {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.example {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 4px;
+    color: white;
+}
+
+.example.correct {
+    background: #6aaa64;
+}
+
+.example.present {
+    background: #c9b458;
+}
+
+.example.absent {
+    background: #787c7e;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes flip {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .tile {
+        font-size: 1.5rem;
+    }
+    
+    .key {
+        padding: 0.8rem 0.4rem;
+        font-size: 0.8rem;
+        min-width: 32px;
+    }
+    
+    .key.key-large {
+        min-width: 55px;
+        font-size: 0.7rem;
+    }
+    
+    .back-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+}

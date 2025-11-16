@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI or Real? - Spot the Difference</title>
+    <link rel="stylesheet" href="aidetect.css">
+</head>
+<body>
+    <div class="container">
+        <a href="menu.html" class="back-btn">← Voltar ao Menu</a>
+        
+        <h1>🔍 AI or Real?</h1>
+        <p class="description">Analise as imagens e descubra qual é gerada por IA!</p>
+        
+        <div class="info-section">
+            <div class="info-item">
+                <span class="info-label">Pontos:</span>
+                <span class="info-value" id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Rodada:</span>
+                <span class="info-value" id="round">1</span>
+            </div>
+        </div>
+        
+        <div class="images-container" id="imagesContainer">
+            <div class="image-card" data-image="A">
+                <div class="image-wrapper">
+                    <div class="placeholder-image" id="imageA">
+                        <div class="image-content">A</div>
+                    </div>
+                </div>
+                <button class="select-btn" id="selectA">Esta é a IA</button>
+            </div>
+            
+            <div class="image-card" data-image="B">
+                <div class="image-wrapper">
+                    <div class="placeholder-image" id="imageB">
+                        <div class="image-content">B</div>
+                    </div>
+                </div>
+                <button class="select-btn" id="selectB">Esta é a IA</button>
+            </div>
+        </div>
+        
+        <div class="differences-section" id="differencesSection" style="display: none;">
+            <h3>🔎 Diferenças Identificadas:</h3>
+            <div id="differencesList"></div>
+        </div>
+        
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-card" id="resultCard">
+                <h2 id="resultTitle"></h2>
+                <p id="resultText"></p>
+                <div class="reveal-info">
+                    <p><strong>Imagem Original:</strong> <span id="realImage"></span></p>
+                    <p><strong>Imagem IA:</strong> <span id="aiImage"></span></p>
+                </div>
+            </div>
+            <button class="next-btn" id="nextBtn">Próxima Rodada →</button>
+        </div>
+        
+        <div class="hints-section">
+            <h3>💡 Dicas para identificar IA:</h3>
+            <ul id="hintsList">
+                <li>Mãos e dedos irregulares ou com número errado de dedos</li>
+                <li>Texto ilegível ou com letras estranhas</li>
+                <li>Padrões repetitivos não naturais</li>
+                <li>Detalhes borrados ou "derretidos"</li>
+                <li>Simetria perfeita demais em objetos orgânicos</li>
+                <li>Sombras inconsistentes</li>
+            </ul>
+        </div>
+    </div>
+    <script src="aidetect.js"></script>
+</body>
+</html>

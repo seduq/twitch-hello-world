@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lights Out - Puzzle Game</title>
+    <link rel="stylesheet" href="lightsout.css">
+</head>
+<body>
+    <div class="container">
+        <a href="menu.html" class="back-btn">← Voltar ao Menu</a>
+        
+        <h1>💡 Lights Out</h1>
+        <p class="description">Apague todas as luzes! Cada clique inverte a luz e suas vizinhas.</p>
+        
+        <div class="info-section">
+            <div class="info-item">
+                <span class="info-label">Movimentos:</span>
+                <span class="info-value" id="moves">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Melhor:</span>
+                <span class="info-value" id="bestScore">---</span>
+            </div>
+        </div>
+        
+        <div class="board" id="board"></div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>🎉 PARABÉNS!</h2>
+            <p id="victoryText"></p>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="newGameBtn">🎲 Novo Jogo</button>
+            <button class="control-btn secondary" id="resetBtn">🔄 Resetar</button>
+        </div>
+        
+        <div class="rules">
+            <h3>📖 Como jogar:</h3>
+            <ul>
+                <li>Clique em uma luz para inverter ela e suas vizinhas (cima, baixo, esquerda, direita)</li>
+                <li>Objetivo: apagar todas as luzes do tabuleiro</li>
+                <li>Use o mínimo de movimentos possível!</li>
+                <li><strong>Dica:</strong> Toda configuração tem solução, mas pode exigir estratégia</li>
+            </ul>
+        </div>
+    </div>
+    <script src="lightsout.js"></script>
+</body>
+</html>
